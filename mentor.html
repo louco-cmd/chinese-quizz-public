@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiayou Mentor — Teach Chinese, Manage Your Classroom & Find Students</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Jiayou Mentor is the teacher side of Jiayou. Create a virtual classroom, assign tasks to your students, track their progress, and get discovered by learners looking for a Chinese teacher.">
+    <meta name="keywords" content="teach Chinese, Chinese teacher, Mandarin tutor, virtual classroom, HSK teacher, Chinese teaching platform, find Chinese students, online Chinese tutoring">
+    <meta name="author" content="Jiayou">
+    <link rel="canonical" href="https://jiayou.fr/mentor.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Icon app.png">
+    <link rel="apple-touch-icon" href="Icon app.png">
+
+    <!-- OG / Social -->
+    <meta property="og:title" content="Jiayou Mentor — Teach Chinese & Grow Your Student Base">
+    <meta property="og:description" content="Create a virtual classroom, assign tasks, track your students' progress, and get new teaching opportunities with Jiayou Mentor.">
+    <meta property="og:image" content="Icon app.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiayou.fr/mentor.html">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jiayou Mentor — Teach Chinese & Grow Your Student Base">
+    <meta name="twitter:description" content="Create a virtual classroom, assign tasks, track your students' progress, and get new teaching opportunities with Jiayou Mentor.">
+    <meta name="twitter:image" content="Icon app.png">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Jiayou Mentor",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "description": "Teacher platform to create virtual Chinese classrooms, assign tasks, track student progress, and find new students.",
+      "url": "https://jiayou.fr/mentor.html",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Create virtual classrooms",
+        "Assign tasks to students",
+        "Track student progress",
+        "Get discovered by Chinese learners"
+      ]
+    }
+    </script>
+
+    <!-- Preconnect for faster 3rd-party font loading -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- Font Awesome deferred — non-render-blocking -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+            height: 100vh;
+            height: 100svh;
+            overflow-y: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #186FF6;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 32px;
+            width: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo .mentor-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #186FF6;
+            background: rgba(24, 111, 246, 0.1);
+            padding: 2px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover { color: #186FF6; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cta-button {
+            background-color: #186FF6;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .cta-button:hover {
+            background-color: #186FF6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(74, 108, 247, 0.28);
+        }
+
+        /* Mobile-only header CTA — hidden on desktop */
+        .cta-mobile { display: none; }
+
+        /* Mode toggle (Student / Mentor) */
+        .mode-toggle {
+            display: inline-flex;
+            background: #eef0f4;
+            border-radius: 50px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .mode-option {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #667;
+            padding: 0.42rem 0.85rem;
+            border-radius: 50px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .mode-option.active {
+            background: #186FF6;
+            color: white;
+            box-shadow: 0 2px 6px rgba(24, 111, 246, 0.35);
+        }
+
+        .mode-option:not(.active):hover { color: #186FF6; }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: #333;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 0.5rem 5%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            z-index: 999;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open { display: flex; }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: color 0.2s;
+        }
+
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu a:hover { color: #186FF6; }
+
+        /* Main scroll container */
+        .main-container {
+            height: 100vh;
+            height: 100svh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            min-height: 100svh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+            pointer-events: none;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        /* Content */
+        .content {
+            width: 50%;
+            z-index: 2;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(24, 111, 246, 0.1);
+            color: #186FF6;
+            padding: 0.28rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .content h1 {
+            font-size: 2.9rem;
+            margin-bottom: 1.2rem;
+            color: #1a1a2e;
+            line-height: 1.2;
+        }
+
+        .content h2 {
+            font-size: 2.3rem;
+            margin-bottom: 1.2rem;
+            color: #1a1a2e;
+            line-height: 1.2;
+        }
+
+        .content p {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 1.8rem;
+            max-width: 100%;
+        }
+
+        /* Section visuals */
+        .section-visual {
+            width: 44%;
+            height: 400px;
+            border-radius: 18px;
+            margin-left: 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+        }
+
+        .section-visual i {
+            font-size: 5rem;
+            opacity: 0.92;
+        }
+
+        .section-visual .visual-label {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            opacity: 0.85;
+            font-weight: 500;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        #introduction,
+        #mentor1,
+        #mentor2,
+        #mentor3 {
+            background: #f8f9fa;
+        }
+
+        /* Scroll down arrow */
+        .scroll-down {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #186FF6;
+            font-size: 1.1rem;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(7px); }
+        }
+
+        /* Scroll indicator dots */
+        .scroll-indicator {
+            position: fixed;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .indicator-dot {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            background-color: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator-dot::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .indicator-dot:hover::after { opacity: 1; }
+
+        .indicator-dot.active {
+            background-color: #186FF6;
+            transform: scale(1.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: #ddd;
+            padding: 4rem 5% 2rem;
+            scroll-snap-align: start;
+            position: relative;
+            z-index: 1;
+            min-height: 45vh;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .footer-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1.1rem;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.6rem;
+            color: #aaa;
+            font-size: 0.88rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        .app-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .app-badge {
+            background-color: #2a2a45;
+            padding: 8px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            width: 150px;
+            max-width: 100%;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid #3a3a5a;
+        }
+
+        .app-badge:hover { background-color: #35355a; }
+        .app-badge i { font-size: 1.5rem; }
+
+        .app-badge .badge-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .app-badge .badge-text small { font-size: 0.62rem; opacity: 0.75; }
+        .app-badge .badge-text span { font-size: 0.9rem; font-weight: 600; }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.8rem;
+            border-top: 1px solid #2a2a45;
+            color: #555;
+            font-size: 0.82rem;
+        }
+
+        /* Responsive — tablet & mobile unified */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .scroll-indicator { right: 10px; }
+            .nav-right .cta-button { display: none; }
+            .nav-right .cta-mobile { display: inline-block; padding: 0.5rem 1rem; font-size: 0.82rem; }
+            .content .cta-button { display: none; }
+            .mode-option { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
+
+            section { padding: 0 1.5rem; }
+
+            .slide-container {
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 6rem 1.5rem 0;
+                overflow: hidden;
+            }
+
+            .content {
+                width: 100%;
+                flex-shrink: 0;
+            }
+
+            .content h1 { font-size: 2rem; }
+            .content h2 { font-size: 1.8rem; }
+            .content p { max-width: 100%; }
+
+            .section-visual {
+                width: 100%;
+                height: 260px;
+                margin: 1.5rem 0 0;
+            }
+
+            .section-visual i { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+        <a href="#introduction" class="logo">
+            <img src="Icon app.png" alt="Jiayou icon">
+            Jiayou
+        </a>
+        <div class="nav-links">
+            <a href="#introduction" class="nav-link">Overview</a>
+            <a href="#mentor1" class="nav-link">Classroom</a>
+            <a href="#mentor2" class="nav-link">Tasks</a>
+            <a href="#mentor3" class="nav-link">Opportunities</a>
+        </div>
+        </div>
+        <div class="nav-right">
+            <div class="mode-toggle" role="tablist" aria-label="Switch between student and mentor">
+                <a href="index.html" class="mode-option"><i class="fas fa-user-graduate"></i> Student</a>
+                <a href="mentor.html" class="mode-option active" aria-current="page"><i class="fas fa-chalkboard-user"></i> Mentor</a>
+            </div>
+            <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Become a mentor</a>
+            <a href="https://app.jiayou.fr" class="cta-button cta-mobile" target="_blank">Become a mentor</a>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#introduction">Overview</a>
+        <a href="#mentor1">Classroom</a>
+        <a href="#mentor2">Tasks</a>
+        <a href="#mentor3">Opportunities</a>
+        <a href="https://app.jiayou.fr" target="_blank">Become a mentor</a>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="indicator-dot active" data-section="introduction" data-label="Overview"></div>
+        <div class="indicator-dot" data-section="mentor1" data-label="Classroom"></div>
+        <div class="indicator-dot" data-section="mentor2" data-label="Tasks"></div>
+        <div class="indicator-dot" data-section="mentor3" data-label="Opportunities"></div>
+    </div>
+
+    <div class="main-container" id="main-container">
+        <main>
+
+            <section id="introduction" aria-label="Jiayou Mentor overview">
+                <div class="slide-container active">
+                    <div class="content">
+                        <span class="section-tag">Jiayou Mentor</span>
+                        <h1>Teach Chinese and grow your student base</h1>
+                        <p>Jiayou Mentor is the teacher side of Jiayou. Create virtual classrooms, assign tasks, follow your students' progress in real time, and get discovered by learners looking for a Chinese teacher.</p>
+                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Become a Jiayou mentor</a>
+                    </div>
+                    <div class="section-visual" style="background: linear-gradient(145deg, #0d6efd, #4a9eff); color: white;">
+                        <i class="fas fa-chalkboard-user"></i>
+                        <span class="visual-label">Everything you need to teach Chinese, in one place</span>
+                    </div>
+                </div>
+                <div class="scroll-down" onclick="scrollToNextSection()">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </section>
+
+            <section id="mentor1" aria-label="Create a virtual classroom">
+                <div class="slide-container">
+                    <div class="content">
+                        <span class="section-tag">Virtual classroom</span>
+                        <h2>Create your virtual classroom and follow every student</h2>
+                        <p>Set up a virtual classroom in seconds and invite your students to join. Monitor their vocabulary progress, quiz scores, HSK levels, and study streaks — all from a single teacher dashboard.</p>
+                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Create your classroom</a>
+                    </div>
+                    <div class="section-visual" style="background: linear-gradient(145deg, #0d6efd, #4a9eff); color: white;">
+                        <i class="fas fa-users"></i>
+                        <span class="visual-label">Manage your classroom and track each student in one place</span>
+                    </div>
+                </div>
+                <div class="scroll-down" onclick="scrollToNextSection()">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </section>
+
+            <section id="mentor2" aria-label="Send tasks to your students">
+                <div class="slide-container">
+                    <div class="content">
+                        <span class="section-tag">Assignments</span>
+                        <h2>Send tasks to your students and follow their work</h2>
+                        <p>Assign custom vocabulary lists, quizzes, and HSK goals to your students. Follow their completion in real time and give targeted feedback exactly where it matters most.</p>
+                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Assign a task</a>
+                    </div>
+                    <div class="section-visual" style="background: linear-gradient(145deg, #1e5bd6, #4a9eff); color: white;">
+                        <i class="fas fa-list-check"></i>
+                        <span class="visual-label">Assign homework and track completion student by student</span>
+                    </div>
+                </div>
+                <div class="scroll-down" onclick="scrollToNextSection()">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </section>
+
+            <section id="mentor3" aria-label="Get new teaching opportunities">
+                <div class="slide-container">
+                    <div class="content">
+                        <span class="section-tag">New opportunities</span>
+                        <h2>Get visibility and unlock new teaching opportunities</h2>
+                        <p>Get discovered by thousands of Jiayou learners looking for a Chinese teacher. Showcase your mentor profile, grow your student base, and turn your expertise into new teaching opportunities.</p>
+                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Grow your student base</a>
+                    </div>
+                    <div class="section-visual" style="background: linear-gradient(145deg, #0d9488, #34d399); color: white;">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="visual-label">Reach Jiayou students and find new learners to teach</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Jiayou Mentor</h3>
+                        <p>The teacher side of Jiayou — create virtual classrooms, assign tasks, track your students, and find new learners to teach Chinese.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>For Teachers</h3>
+                        <div class="footer-links">
+                            <a href="#mentor1">Virtual Classroom</a>
+                            <a href="#mentor2">Assign Tasks</a>
+                            <a href="#mentor3">Find Students</a>
+                            <a href="index.html">For Students</a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <p><i class="fas fa-envelope" style="margin-right: 8px; color: #186FF6;"></i>info@jiayou.fr</p>
+                        <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: #186FF6;"></i>Paris, FR</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Get the App</h3>
+                        <p>Teach and manage your students on iOS and Android.</p>
+                        <div class="app-badges">
+                            <a href="#" class="app-badge" aria-label="Download on the App Store">
+                                <i class="fab fa-apple"></i>
+                                <span class="badge-text"><small>Download on the</small><span>App Store</span></span>
+                            </a>
+                            <a href="#" class="app-badge" aria-label="Get it on Google Play">
+                                <i class="fab fa-google-play"></i>
+                                <span class="badge-text"><small>Get it on</small><span>Google Play</span></span>
+                            </a>
+                        </div>
+                        <a href="https://app.jiayou.fr" style="display: inline-block; margin-top: 12px; color: #8ab4ff; font-size: 0.85rem; text-decoration: none;" target="_blank">or open the web app →</a>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2026 Jiayou. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const slideContainers = document.querySelectorAll('.slide-container');
+            const indicatorDots = document.querySelectorAll('.indicator-dot');
+            const mainContainer = document.getElementById('main-container');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            let currentSection = 0;
+            let isScrolling = false;
+            let scrollTimeout;
+
+            // Hamburger toggle
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('open');
+                    mobileMenu.classList.remove('open');
+                });
+            });
+
+            function activateSection(index) {
+                slideContainers.forEach(c => c.classList.remove('active'));
+                indicatorDots.forEach(d => d.classList.remove('active'));
+                if (slideContainers[index]) slideContainers[index].classList.add('active');
+                if (indicatorDots[index]) indicatorDots[index].classList.add('active');
+                currentSection = index;
+            }
+
+            function scrollToNextSection() {
+                const next = Math.min(currentSection + 1, sections.length - 1);
+                sections[next].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function scrollToSection(index) {
+                if (index >= 0 && index < sections.length) {
+                    sections[index].scrollIntoView({ behavior: 'smooth' });
+                    activateSection(index);
+                }
+            }
+
+            indicatorDots.forEach((dot, i) => {
+                dot.addEventListener('click', () => scrollToSection(i));
+            });
+
+            // Nav & mobile menu links
+            document.querySelectorAll('.nav-link, .mobile-menu a').forEach(link => {
+                link.addEventListener('click', e => {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetIndex = Array.from(sections).findIndex(s => s.id === href.slice(1));
+                        if (targetIndex >= 0) scrollToSection(targetIndex);
+                    }
+                });
+            });
+
+            mainContainer.addEventListener('scroll', () => {
+                if (isScrolling) return;
+                clearTimeout(scrollTimeout);
+
+                const scrollPos = mainContainer.scrollTop + mainContainer.clientHeight / 2;
+                let newIndex = 0;
+                let minDist = Infinity;
+
+                sections.forEach((section, i) => {
+                    const dist = Math.abs(scrollPos - (section.offsetTop + section.offsetHeight / 2));
+                    if (dist < minDist) { minDist = dist; newIndex = i; }
+                });
+
+                if (newIndex !== currentSection) activateSection(newIndex);
+
+                isScrolling = true;
+                scrollTimeout = setTimeout(() => { isScrolling = false; }, 500);
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'ArrowDown' || e.key === ' ') {
+                    e.preventDefault();
+                    scrollToSection(Math.min(currentSection + 1, sections.length - 1));
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    scrollToSection(Math.max(currentSection - 1, 0));
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    scrollToSection(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    scrollToSection(sections.length - 1);
+                }
+            });
+
+            window.scrollToNextSection = scrollToNextSection;
+            activateSection(0);
+        });
+    </script>
+</body>
+</html>
