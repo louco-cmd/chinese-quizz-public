@@ -69,7 +69,7 @@
         "https://jiayou.fr/img/shots/home.webp",
         "https://jiayou.fr/img/shots/capture.webp",
         "https://jiayou.fr/img/shots/quiz-settings.webp",
-        "https://jiayou.fr/img/shots/character.webp",
+        "https://jiayou.fr/video/time-machine-poster.webp",
         "https://jiayou.fr/img/shots/duel.webp",
         "https://jiayou.fr/img/shots/store.webp"
       ],
@@ -89,6 +89,18 @@
         { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "EUR",
           "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "EUR", "billingDuration": "P1Y" } }
       ],
+      "publisher": { "@id": "https://jiayou.fr/#org" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://jiayou.fr/#time-machine",
+      "name": "Jiayou time machine: 3,000 years of the character 冬",
+      "description": "The Chinese character 冬 (dōng, winter) shown in oracle bone, bronze, Warring States, seal and clerical script, then drawn stroke by stroke as it is written today.",
+      "thumbnailUrl": "https://jiayou.fr/video/time-machine-poster.webp",
+      "contentUrl": "https://jiayou.fr/video/time-machine.mp4",
+      "uploadDate": "2026-12-25",
+      "duration": "PT13S",
+      "inLanguage": "en",
       "publisher": { "@id": "https://jiayou.fr/#org" }
     },
     {
@@ -261,7 +273,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
 .hero .fine { margin-top: 4px; font-size: .92rem; color: var(--muted); }
 .hero-visual { display: flex; justify-content: center; padding-top: 110px; align-self: end; }
 .hero-visual .phone { --w: 290px; margin-bottom: -150px; }
-.phone-cat { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 84%; transform: translateX(-50%); pointer-events: none; }
+.phone-cat { position: absolute; left: 50%; bottom: calc(100% - 2px); width: 78%; transform: translateX(-50%); pointer-events: none; }
 .phone .phone-cat { border-radius: 0; background: none; aspect-ratio: auto; }
 
 /* ---------- Generic section ---------- */
@@ -291,46 +303,13 @@ section[id], span[id] { scroll-margin-top: 76px; }
 .chars .eyebrow { color: var(--orange); }
 .chars .lede { color: rgba(246,232,217,.85); }
 .chars .feature { grid-template-columns: 1.1fr .9fr; }
-.morph {
-  position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-top: 36px;
-  border-radius: 24px; background: #33102B;
+.chars .phone { --w: 290px; }
+.phone video {
+  display: block; width: 100%; height: auto; aspect-ratio: 576 / 1216; object-fit: cover;
+  border-radius: calc(var(--w) * .12); background: #0b3a8a;
 }
-.morph-item { position: absolute; inset: 0; display: grid; place-items: center; }
-.morph-item img, .morph-item .glyph { grid-area: 1 / 1; }
-.morph-item img { width: 72%; height: 72%; opacity: 0; }
-.morph-item .glyph { font-family: var(--zh); font-weight: 700; font-size: 170px; line-height: 1; color: var(--creme); opacity: 0; }
-.morph-item .cap { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: .9rem; color: rgba(246,232,217,.85); opacity: 0; }
-.morph-item .cap .zh { color: var(--orange); }
-.morph-still { display: none; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; max-width: 420px; list-style: none; padding: 0; }
-.morph-still li { background: #33102B; border-radius: 16px; padding: 14px 8px; text-align: center; font-size: .85rem; color: rgba(246,232,217,.85); }
-.morph-still img { width: 64px; height: 64px; margin: 0 auto 4px; }
-.morph-still .zh { display: block; font-size: 2.4rem; line-height: 1.2; color: var(--creme); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .morph-item img { animation: ancient 12s infinite both; }
-  .morph-item .glyph, .morph-item .cap { animation: modern 12s infinite both; }
-  /* delays after the shorthands, which would otherwise reset them */
-  .morph .morph-item:nth-child(2) > * { animation-delay: 4s; }
-  .morph .morph-item:nth-child(3) > * { animation-delay: 8s; }
-}
-@keyframes ancient {
-  0%   { opacity: 0; transform: scale(.92); filter: blur(0); }
-  3%   { opacity: 1; transform: scale(1); }
-  13%  { opacity: 1; transform: scale(1); filter: blur(0); }
-  18%  { opacity: 0; transform: scale(1.06); filter: blur(8px); }
-  100% { opacity: 0; }
-}
-@keyframes modern {
-  0%, 13% { opacity: 0; transform: scale(.94); filter: blur(8px); }
-  18%  { opacity: 1; transform: scale(1); filter: blur(0); }
-  30%  { opacity: 1; transform: scale(1); }
-  33.3%{ opacity: 0; transform: scale(1); }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .morph { display: none; }
-  .morph-still { display: grid; }
-}
+.tm-caption { margin-top: 20px; font-size: .92rem; color: rgba(246,232,217,.85); }
+.tm-caption .zh { color: var(--orange); }
 
 /* ---------- Packs ---------- */
 .packs-layout { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
@@ -429,7 +408,6 @@ section[id], span[id] { scroll-margin-top: 76px; }
   .feature--flip .feature-text { order: 0; }
   .feature-text, .section-head, .packs-intro { text-align: center; margin-left: auto; margin-right: auto; }
   .feature-text .lede, .packs-intro .lede { margin-left: auto; margin-right: auto; }
-  .morph, .morph-still { margin-left: auto; margin-right: auto; }
   .steps { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
   .packs-layout > .phone { justify-self: center; }
 }
@@ -450,7 +428,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   .pack-body { padding: 12px 14px 14px; }
   .plans { grid-template-columns: 1fr; }
   .plan { padding: 26px 22px; }
-  .morph-item .glyph { font-size: 140px; }
+  .chars .phone { --w: 66vw; }
   .footer .wrap { flex-direction: column; align-items: flex-start; }
   .store { flex: 1 1 200px; justify-content: center; }
 }
@@ -508,7 +486,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
       </div>
       <div class="hero-visual">
         <div class="phone">
-          <img class="phone-cat" src="/img/cat-sleep.webp" srcset="/img/cat-sleep.webp 500w, /img/cat-sleep-2x.webp 1000w" sizes="250px" width="500" height="202" alt="">
+          <img class="phone-cat" src="/img/cat-perch.webp" srcset="/img/cat-perch.webp 500w, /img/cat-perch-2x.webp 830w" sizes="250px" width="500" height="231" alt="">
           <img src="/img/shots/home-585.webp" srcset="/img/shots/home-585.webp 585w, /img/shots/home.webp 1170w" sizes="(max-width: 600px) 62vw, 290px" width="585" height="1266" fetchpriority="high" alt="Jiayou home screen: a search bar that says Search a word, under the words Start capturing.">
         </div>
       </div>
@@ -579,31 +557,16 @@ section[id], span[id] { scroll-margin-top: 76px; }
         <span class="eyebrow">Chinese characters</span>
         <h2 id="chars-title">Every character has a story.</h2>
         <p class="lede">Tap a character to see what it means, how to write it, and what it looked like 3,000 years ago.</p>
-        <div class="morph" role="img" aria-label="Ancient drawings of a mountain, water and fire turning into the characters 山, 水 and 火.">
-          <div class="morph-item" aria-hidden="true">
-            <img src="/img/oracle/montagne-oracle-creme.svg" width="250" height="250" alt="">
-            <span class="glyph" lang="zh-Hans">山</span>
-            <span class="cap"><span class="zh" lang="zh-Hans">山</span> shān · mountain</span>
-          </div>
-          <div class="morph-item" aria-hidden="true">
-            <img src="/img/oracle/eau-oracle-creme.svg" width="250" height="250" alt="">
-            <span class="glyph" lang="zh-Hans">水</span>
-            <span class="cap"><span class="zh" lang="zh-Hans">水</span> shuǐ · water</span>
-          </div>
-          <div class="morph-item" aria-hidden="true">
-            <img src="/img/oracle/feu-oracle-creme.svg" width="250" height="250" alt="">
-            <span class="glyph" lang="zh-Hans">火</span>
-            <span class="cap"><span class="zh" lang="zh-Hans">火</span> huǒ · fire</span>
-          </div>
-        </div>
-        <ul class="morph-still" aria-label="Ancient drawings and the characters they became">
-          <li><img src="/img/oracle/montagne-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of a mountain"><span class="zh" lang="zh-Hans">山</span>mountain</li>
-          <li><img src="/img/oracle/eau-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of water"><span class="zh" lang="zh-Hans">水</span>water</li>
-          <li><img src="/img/oracle/feu-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of fire"><span class="zh" lang="zh-Hans">火</span>fire</li>
-        </ul>
+        <p class="tm-caption">Watch <span class="zh" lang="zh-Hans">冬</span> (dōng, winter) travel 3,000 years, from oracle bones to today.</p>
       </div>
       <div class="duo reveal">
-        <div class="phone"><img src="/img/shots/character-585.webp" srcset="/img/shots/character-585.webp 585w, /img/shots/character.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Character card for 休, xiū, to rest: a person leaning against a tree."></div>
+        <div class="phone">
+          <video class="tm-video" muted loop playsinline controls preload="none"
+                 poster="/video/time-machine-poster.webp" width="576" height="1216"
+                 aria-label="Jiayou time machine: the character 冬, winter, shown in oracle bone, bronze, Warring States, seal and clerical script, then drawn stroke by stroke as it is written today.">
+            <source src="/video/time-machine.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </div>
   </section>
@@ -787,6 +750,18 @@ section[id], span[id] { scroll-margin-top: 76px; }
       document.getElementById('price-note').textContent = p.note;
     });
   });
+
+  // Time machine video: plays when visible, unless reduced motion is on
+  var tm = document.querySelector('.tm-video');
+  if (tm && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    tm.removeAttribute('controls');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { tm.play().catch(function () { tm.setAttribute('controls', ''); }); }
+        else { tm.pause(); }
+      });
+    }, { threshold: 0.35 }).observe(tm);
+  }
 
   // Gentle reveal on scroll
   var items = document.querySelectorAll('.reveal');
