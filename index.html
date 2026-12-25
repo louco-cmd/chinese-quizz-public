@@ -83,11 +83,11 @@
         "Word packs made by the community"
       ],
       "offers": [
-        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR" },
-        { "@type": "Offer", "name": "Premium monthly", "price": "4.99", "priceCurrency": "EUR",
-          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "4.99", "priceCurrency": "EUR", "billingDuration": "P1M" } },
-        { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "EUR",
-          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "EUR", "billingDuration": "P1Y" } }
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Premium monthly", "price": "4.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "4.99", "priceCurrency": "USD", "billingDuration": "P1M" } },
+        { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "USD", "billingDuration": "P1Y" } }
       ],
       "publisher": { "@id": "https://jiayou.fr/#org" }
     },
@@ -623,7 +623,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
       <div class="plans">
         <article class="plan plan--free reveal" aria-labelledby="plan-free">
           <h3 id="plan-free">Free</h3>
-          <p class="price">0 €</p>
+          <p class="price" id="price-free">$0</p>
           <p class="price-note">Forever.</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>600 words</li>
@@ -638,8 +638,8 @@ section[id], span[id] { scroll-margin-top: 76px; }
         </article>
         <article class="plan plan--pro reveal" aria-labelledby="plan-pro">
           <h3 id="plan-pro">Premium</h3>
-          <p class="price" aria-live="polite"><span id="price-amount">49.99 €</span> <small id="price-period">/ year</small></p>
-          <p class="price-note" id="price-note">About 4.17 € a month.</p>
+          <p class="price" aria-live="polite"><span id="price-amount">$49.99</span> <small id="price-period">/ year</small></p>
+          <p class="price-note" id="price-note">About $4.17 a month.</p>
           <ul>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited words</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited quizzes</li>
@@ -735,21 +735,32 @@ section[id], span[id] { scroll-margin-top: 76px; }
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // Pricing period
+  // Pricing: dollars by default, euros for visitors in a euro-zone time zone.
+  // No IP lookup or third-party call: only the device's own time zone.
+  var EURO_TZ = /^(Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Dublin|Helsinki|Athens|Luxembourg|Monaco|Vatican|San_Marino|Andorra|Malta|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Zagreb|Nicosia|Podgorica|Mariehamn|Busingen)|Atlantic\/(Canary|Madeira|Azores)|Asia\/Nicosia)$/;
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var eur = EURO_TZ.test(tz);
+  var money = function (n) { return eur ? n.replace('.', ',') + ' €' : '$' + n; };
   var prices = {
-    month: { amount: '4.99 €', period: '/ month', note: 'Billed monthly.' },
-    year:  { amount: '49.99 €', period: '/ year',  note: 'About 4.17 € a month.' }
+    month: { amount: money('4.99'),  period: '/ month', note: 'Billed monthly.' },
+    year:  { amount: money('49.99'), period: '/ year',  note: 'About ' + money('4.17') + ' a month.' }
   };
+  var showPeriod = function (key) {
+    var p = prices[key];
+    document.getElementById('price-amount').textContent = p.amount;
+    document.getElementById('price-period').textContent = p.period;
+    document.getElementById('price-note').textContent = p.note;
+  };
+  document.getElementById('price-free').textContent = money('0').replace(',', '');
   var buttons = document.querySelectorAll('.period button');
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
-      var p = prices[b.dataset.period];
       buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      document.getElementById('price-amount').textContent = p.amount;
-      document.getElementById('price-period').textContent = p.period;
-      document.getElementById('price-note').textContent = p.note;
+      showPeriod(b.dataset.period);
     });
   });
+  showPeriod('year');
 
   // Time machine video: plays when visible, unless reduced motion is on
   var tm = document.querySelector('.tm-video');
