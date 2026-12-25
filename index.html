@@ -84,8 +84,8 @@
       ],
       "offers": [
         { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Premium monthly", "price": "4.99", "priceCurrency": "USD",
-          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "4.99", "priceCurrency": "USD", "billingDuration": "P1M" } },
+        { "@type": "Offer", "name": "Premium monthly", "price": "5.99", "priceCurrency": "USD",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "5.99", "priceCurrency": "USD", "billingDuration": "P1M" } },
         { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "USD",
           "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "USD", "billingDuration": "P1Y" } }
       ],
@@ -735,16 +735,10 @@ section[id], span[id] { scroll-margin-top: 76px; }
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  // Pricing: dollars by default, euros for visitors in a euro-zone time zone.
-  // No IP lookup or third-party call: only the device's own time zone.
-  var EURO_TZ = /^(Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Lisbon|Dublin|Helsinki|Athens|Luxembourg|Monaco|Vatican|San_Marino|Andorra|Malta|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Zagreb|Nicosia|Podgorica|Mariehamn|Busingen)|Atlantic\/(Canary|Madeira|Azores)|Asia\/Nicosia)$/;
-  var tz = '';
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var eur = EURO_TZ.test(tz);
-  var money = function (n) { return eur ? n.replace('.', ',') + ' €' : '$' + n; };
+  // Pricing (US dollars)
   var prices = {
-    month: { amount: money('4.99'),  period: '/ month', note: 'Billed monthly.' },
-    year:  { amount: money('49.99'), period: '/ year',  note: 'About ' + money('4.17') + ' a month.' }
+    month: { amount: '$5.99',  period: '/ month', note: 'Billed monthly.' },
+    year:  { amount: '$49.99', period: '/ year',  note: 'About $4.17 a month.' }
   };
   var showPeriod = function (key) {
     var p = prices[key];
@@ -752,7 +746,6 @@ section[id], span[id] { scroll-margin-top: 76px; }
     document.getElementById('price-period').textContent = p.period;
     document.getElementById('price-note').textContent = p.note;
   };
-  document.getElementById('price-free').textContent = money('0').replace(',', '');
   var buttons = document.querySelectorAll('.period button');
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
