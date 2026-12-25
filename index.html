@@ -6,6 +6,14 @@
 <title>Jiayou: learn the Chinese you actually come across</title>
 <meta name="description" content="Save the Chinese words you meet in real life, then learn them with short quizzes, HSK levels and duels with friends. Free on iPhone, Android and web.">
 <link rel="canonical" href="https://jiayou.fr/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://jiayou.fr/">
+<link rel="alternate" hreflang="x-default" href="https://jiayou.fr/">
+<meta name="application-name" content="Jiayou">
+<meta name="apple-mobile-web-app-title" content="Jiayou">
+<meta name="apple-itunes-app" content="app-id=6797261065">
+<meta name="google-play-app" content="app-id=fr.jiayou.app">
+<meta name="author" content="Jiayou">
 <meta name="theme-color" content="#0D6EFD">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -13,6 +21,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jiayou">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://jiayou.fr/">
 <meta property="og:title" content="Jiayou: learn the Chinese you actually come across">
 <meta property="og:description" content="Save the words you meet in real life. Play with them until they stick. Free to download on iPhone, Android and web.">
@@ -41,9 +50,30 @@
       "url": "https://jiayou.fr/",
       "image": "https://jiayou.fr/og-image.png",
       "description": "Save the Chinese words you meet in real life and learn them with short quizzes, HSK levels and duels with friends.",
+      "alternateName": "Jiayou: Boost your vocabulary",
       "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Language learning",
       "operatingSystem": "iOS, Android, Web",
       "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "downloadUrl": [
+        "https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065",
+        "https://play.google.com/store/apps/details?id=fr.jiayou.app"
+      ],
+      "installUrl": "https://app.jiayou.fr",
+      "sameAs": [
+        "https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065",
+        "https://play.google.com/store/apps/details?id=fr.jiayou.app"
+      ],
+      "screenshot": [
+        "https://jiayou.fr/img/shots/home.webp",
+        "https://jiayou.fr/img/shots/capture.webp",
+        "https://jiayou.fr/img/shots/quiz-settings.webp",
+        "https://jiayou.fr/img/shots/character.webp",
+        "https://jiayou.fr/img/shots/duel.webp",
+        "https://jiayou.fr/img/shots/store.webp"
+      ],
+      "keywords": "learn Chinese, Chinese vocabulary, HSK, Mandarin, pinyin, Chinese characters, flashcards, quiz",
       "featureList": [
         "Search and save Chinese words in characters, pinyin or English",
         "Import word lists from Notes, Pleco or CSV",
@@ -59,6 +89,15 @@
         { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "EUR",
           "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "EUR", "billingDuration": "P1Y" } }
       ],
+      "publisher": { "@id": "https://jiayou.fr/#org" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jiayou.fr/#website",
+      "name": "Jiayou",
+      "alternateName": "加油",
+      "url": "https://jiayou.fr/",
+      "inLanguage": "en",
       "publisher": { "@id": "https://jiayou.fr/#org" }
     },
     {
@@ -481,7 +520,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="eyebrow">How it works</span>
-        <h2 id="how-title">Three steps. Your words only.</h2>
+        <h2 id="how-title">Learn Chinese vocabulary in three steps.</h2>
       </div>
       <ol class="steps">
         <li class="step reveal">
@@ -507,7 +546,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   <section class="section" id="capture" aria-labelledby="capture-title">
     <div class="wrap feature">
       <div class="feature-text reveal">
-        <span class="eyebrow">Capture</span>
+        <span class="eyebrow">Save Chinese words</span>
         <h2 id="capture-title">Your words. Not a textbook's.</h2>
         <p class="lede">Search in Chinese, pinyin or English. One tap and the word joins your collection, with audio, pinyin and translation. Already have a list? Import it.</p>
       </div>
@@ -522,7 +561,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   <section class="section section--page" id="learn" aria-labelledby="learn-title">
     <div class="wrap feature feature--flip">
       <div class="feature-text reveal">
-        <span class="eyebrow">Quiz</span>
+        <span class="eyebrow">HSK quizzes</span>
         <h2 id="learn-title">Five minutes. Only the words you need.</h2>
         <p class="lede">Pick pinyin, characters or reading. Choose your HSK level, or go straight to the words you keep forgetting.</p>
       </div>
@@ -537,7 +576,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   <section class="section chars" id="characters" aria-labelledby="chars-title">
     <div class="wrap feature">
       <div class="feature-text reveal">
-        <span class="eyebrow">Characters</span>
+        <span class="eyebrow">Chinese characters</span>
         <h2 id="chars-title">Every character has a story.</h2>
         <p class="lede">Tap a character to see what it means, how to write it, and what it looked like 3,000 years ago.</p>
         <div class="morph" role="img" aria-label="Ancient drawings of a mountain, water and fire turning into the characters 山, 水 and 火.">
@@ -573,7 +612,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   <section class="section" id="duel" aria-labelledby="duel-title">
     <div class="wrap feature">
       <div class="feature-text reveal">
-        <span class="eyebrow">Duels</span>
+        <span class="eyebrow">Vocabulary duels</span>
         <h2 id="duel-title">Your friends are learning too. Beat them.</h2>
         <p class="lede">Send a duel, play your round when you want, and climb the leaderboard. No friends around? We'll find you a player at your level.</p>
       </div>
@@ -590,7 +629,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
     <div class="wrap packs-layout">
       <div>
         <div class="packs-intro reveal">
-          <span class="eyebrow">JiaStore</span>
+          <span class="eyebrow">Chinese word packs</span>
           <h2 id="packs-title">The Chinese people really speak.</h2>
           <p class="lede" style="margin-top:16px">Slang, restaurants, taxis, internships, HSK. Grab a pack made by the community, or create your own.</p>
         </div>
@@ -611,7 +650,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
   <section class="section" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap center">
       <div class="section-head center reveal" style="margin-bottom:28px">
-        <span class="eyebrow">Pricing</span>
+        <span class="eyebrow">Free and Premium</span>
         <h2 id="pricing-title">Start free. Go further when you want.</h2>
       </div>
       <div class="period" role="group" aria-label="Billing period">
@@ -659,7 +698,7 @@ section[id], span[id] { scroll-margin-top: 76px; }
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow">FAQ</span>
-        <h2 id="faq-title">Questions, answered.</h2>
+        <h2 id="faq-title">Questions about learning Chinese with Jiayou</h2>
       </div>
       <div class="faq">
         <details><summary>Is Jiayou free?</summary><p>Yes. Jiayou is free to download and you can start right away. The free plan gives you 600 words, 3 quizzes a day and 1 duel a day. Premium removes the limits.</p></details>

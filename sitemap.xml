@@ -1,7 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jiayou.fr/</loc>
     <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://jiayou.fr/og-image.png</image:loc>
+      <image:caption>Jiayou: learn the Chinese you actually come across</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/home.webp</image:loc>
+      <image:caption>Jiayou home screen with a word search bar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/capture.webp</image:loc>
+      <image:caption>Saving the Chinese word 朋友 (péngyou, friend)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/collection.webp</image:loc>
+      <image:caption>Chinese word card for 火锅 (huǒguō, hot pot)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/quiz-settings.webp</image:loc>
+      <image:caption>Chinese vocabulary quiz settings with HSK levels</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/quiz-play.webp</image:loc>
+      <image:caption>Pinyin quiz question in Jiayou</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/character.webp</image:loc>
+      <image:caption>Chinese character card for 休 with its etymology</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/duel.webp</image:loc>
+      <image:caption>Chinese vocabulary duel result</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/leaderboard.webp</image:loc>
+      <image:caption>Jiayou duel leaderboard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jiayou.fr/img/shots/store.webp</image:loc>
+      <image:caption>JiaStore Chinese word packs</image:caption>
+    </image:image>
   </url>
 </urlset>
