@@ -1,1073 +1,767 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jiayou — Learn Chinese Vocabulary & Master HSK Levels</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiayou: learn the Chinese you actually come across</title>
+<meta name="description" content="Save the Chinese words you meet in real life, then learn them with short quizzes, HSK levels and duels with friends. Free on iPhone, Android and web.">
+<link rel="canonical" href="https://jiayou.fr/">
+<meta name="theme-color" content="#0D6EFD">
 
-    <!-- SEO -->
-    <meta name="description" content="Jiayou is a free Chinese learning app to build your vocabulary, master HSK levels, practice with flashcards and quizzes, and track your Mandarin progress. Learn Chinese on the go.">
-    <meta name="keywords" content="learn Chinese, Chinese vocabulary app, HSK levels, learn Mandarin, pinyin, Chinese characters, hanzi, flashcards, Chinese quiz, Chinese learning app">
-    <meta name="author" content="Jiayou">
-    <link rel="canonical" href="https://jiayou.fr">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="Icon app.png">
-    <link rel="apple-touch-icon" href="Icon app.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jiayou">
+<meta property="og:url" content="https://jiayou.fr/">
+<meta property="og:title" content="Jiayou: learn the Chinese you actually come across">
+<meta property="og:description" content="Save the words you meet in real life. Play with them until they stick. Free to download on iPhone, Android and web.">
+<meta property="og:image" content="https://jiayou.fr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jiayou app on a phone, with the orange cat mascot and the words: Learn the Chinese you actually come across.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jiayou: learn the Chinese you actually come across">
+<meta name="twitter:description" content="Save the words you meet in real life. Play with them until they stick.">
+<meta name="twitter:image" content="https://jiayou.fr/og-image.png">
+<meta name="twitter:image:alt" content="Jiayou app on a phone, with the orange cat mascot.">
 
-    <!-- OG / Social -->
-    <meta property="og:site_name" content="Jiayou">
-    <meta property="og:title" content="Jiayou — Learn Chinese Vocabulary & Master HSK Levels">
-    <meta property="og:description" content="Build your Chinese vocabulary, practice with smart quizzes, and track your HSK progress. The smarter way to learn Mandarin Chinese.">
-    <meta property="og:image" content="https://jiayou.fr/OG-img.png">
-    <meta property="og:image:secure_url" content="https://jiayou.fr/OG-img.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="500">
-    <meta property="og:image:alt" content="Jiayou — Boost your vocabulary">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://jiayou.fr">
-    <meta property="og:locale" content="en_US">
+<link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/shots/home-585.webp" imagesrcset="/img/shots/home-585.webp 585w, /img/shots/home.webp 1170w" imagesizes="(max-width: 600px) 62vw, 290px" fetchpriority="high">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jiayou — Learn Chinese Vocabulary & Master HSK Levels">
-    <meta name="twitter:description" content="Build your Chinese vocabulary, practice with smart quizzes, and track your HSK progress. The smarter way to learn Mandarin.">
-    <meta name="twitter:image" content="https://jiayou.fr/OG-img.png">
-    <meta name="twitter:image:alt" content="Jiayou — Boost your vocabulary">
-
-    <!-- Structured data -->
-    <script type="application/ld+json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Jiayou",
-      "applicationCategory": "EducationApplication",
-      "operatingSystem": "Web, iOS, Android",
-      "description": "Chinese vocabulary learning app with HSK levels, flashcards, pinyin practice, and progress tracking.",
-      "url": "https://jiayou.fr",
-      "inLanguage": "zh",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "EUR"
-      },
+      "url": "https://jiayou.fr/",
+      "image": "https://jiayou.fr/og-image.png",
+      "description": "Save the Chinese words you meet in real life and learn them with short quizzes, HSK levels and duels with friends.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS, Android, Web",
+      "inLanguage": "en",
       "featureList": [
-        "HSK vocabulary lists",
-        "Chinese flashcards with pinyin",
-        "Spaced repetition quizzes",
-        "Progress tracking",
-        "Vocabulary duels with friends"
+        "Search and save Chinese words in characters, pinyin or English",
+        "Import word lists from Notes, Pleco or CSV",
+        "Quizzes built only from your own words, by HSK level",
+        "Character details: meaning, radical, etymology and stroke order",
+        "Duels with friends and a leaderboard",
+        "Word packs made by the community"
+      ],
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR" },
+        { "@type": "Offer", "name": "Premium monthly", "price": "4.99", "priceCurrency": "EUR",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "4.99", "priceCurrency": "EUR", "billingDuration": "P1M" } },
+        { "@type": "Offer", "name": "Premium yearly", "price": "49.99", "priceCurrency": "EUR",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "49.99", "priceCurrency": "EUR", "billingDuration": "P1Y" } }
+      ],
+      "publisher": { "@id": "https://jiayou.fr/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jiayou.fr/#org",
+      "name": "Jiayou",
+      "url": "https://jiayou.fr/",
+      "logo": "https://jiayou.fr/img/cat-512.png",
+      "email": "info@jiayou.fr",
+      "sameAs": ["https://www.instagram.com/jiayou.app"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Jiayou free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Jiayou is free to download and you can start right away. The free plan gives you 600 words, 3 quizzes a day and 1 duel a day. Premium removes the limits." } },
+        { "@type": "Question", "name": "Do I need to know any Chinese?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Search in English, grab a starter pack like HSK 1, and build from there." } },
+        { "@type": "Question", "name": "Does it cover HSK?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every word shows its HSK level and you can quiz by level. There are ready-made HSK packs too. HSK 4, 5 and 6 packs come with Premium." } },
+        { "@type": "Question", "name": "Can I import my own words?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste a list from Notes, Pleco or a CSV file and it lands in your collection." } },
+        { "@type": "Question", "name": "Are chicken feet real money?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Chicken feet are play money, never real cash. You earn them with quizzes, duels, invites and packs you sell, and you spend them in the JiaStore." } },
+        { "@type": "Question", "name": "Which languages can I learn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Jiayou is built for Chinese. You can also learn English and French, and the app is available in English, French and Chinese." } },
+        { "@type": "Question", "name": "Can I cancel Premium?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, anytime. You keep Premium until the end of the period you paid for, then you go back to the free plan." } }
       ]
     }
-    </script>
-
-    <!-- Preconnect for faster 3rd-party font loading -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Handwritten hero font -->
-    <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome deferred — non-render-blocking -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: #f8f9fa;
-            color: #333;
-            overflow-x: hidden;
-            line-height: 1.6;
-            height: 100vh;
-            height: 100svh;
-            overflow-y: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background-color: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #186FF6;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo img {
-            height: 32px;
-            width: 32px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            font-weight: 500;
-            font-size: 0.92rem;
-            transition: color 0.25s;
-        }
-
-        .nav-links a:hover { color: #186FF6; }
-        .nav-links a.active { color: #186FF6; font-weight: 700; }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .cta-button {
-            background-color: #186FF6;
-            color: white;
-            border: none;
-            padding: 0.6rem 1.3rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: all 0.25s;
-            text-decoration: none;
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        .cta-button:hover {
-            background-color: #186FF6;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(74, 108, 247, 0.28);
-        }
-
-        /* Mobile-only header CTA — hidden on desktop */
-        .cta-mobile { display: none; }
-
-        /* Mode toggle (Student / Mentor) */
-        /* Teacher section hidden until it's ready — set display back to inline-flex to re-enable */
-        .mode-toggle {
-            display: none;
-            background: #eef0f4;
-            border-radius: 50px;
-            padding: 3px;
-            gap: 2px;
-        }
-
-        .mode-option {
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #667;
-            padding: 0.42rem 0.85rem;
-            border-radius: 50px;
-            transition: all 0.2s;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .mode-option.active {
-            background: #186FF6;
-            color: white;
-            box-shadow: 0 2px 6px rgba(24, 111, 246, 0.35);
-        }
-
-        .mode-option:not(.active):hover { color: #186FF6; }
-
-        /* Hamburger */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 4px;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background-color: #333;
-            border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-        /* Mobile menu */
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 60px;
-            left: 0;
-            right: 0;
-            background: white;
-            padding: 0.5rem 5%;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            z-index: 999;
-            flex-direction: column;
-        }
-
-        .mobile-menu.open { display: flex; }
-
-        .mobile-menu a {
-            text-decoration: none;
-            color: #444;
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 0.85rem 0;
-            border-bottom: 1px solid #f0f0f0;
-            transition: color 0.2s;
-        }
-
-        .mobile-menu a:last-child { border-bottom: none; }
-        .mobile-menu a:hover { color: #186FF6; }
-
-        /* Main scroll container */
-        .main-container {
-            height: 100vh;
-            height: 100svh;
-            overflow-y: auto;
-            scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
-        }
-
-        /* Sections */
-        section {
-            min-height: 100vh;
-            min-height: 100svh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            padding: 0 5%;
-            position: relative;
-            overflow: hidden;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-        }
-
-        .slide-container {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            display: flex;
-            align-items: center;
-            padding: 0 5%;
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-            pointer-events: none;
-        }
-
-        .slide-container.active {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: all;
-        }
-
-        /* Content */
-        .content {
-            width: 50%;
-            z-index: 2;
-        }
-
-        .section-tag {
-            display: inline-block;
-            background-color: rgba(74, 108, 247, 0.1);
-            color: #186FF6;
-            padding: 0.28rem 0.85rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-        }
-
-        .content h1 {
-            font-size: 2.9rem;
-            margin-bottom: 1.2rem;
-            color: #1a1a2e;
-            line-height: 1.2;
-        }
-
-        .content h2 {
-            font-size: 2.3rem;
-            margin-bottom: 1.2rem;
-            color: #1a1a2e;
-            line-height: 1.2;
-        }
-
-        .content p {
-            font-size: 1.05rem;
-            color: #666;
-            margin-bottom: 1.8rem;
-            max-width: 100%;
-        }
-
-        .feature-list {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .feature-list li {
-            padding: 0.35rem 0;
-            color: #555;
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            font-size: 0.97rem;
-        }
-
-        .feature-list li::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background-color: #186FF6;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .stats {
-            display: flex;
-            gap: 2.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .stat-item { text-align: center; }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #186FF6;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        /* Section visuals */
-        .section-visual {
-            width: 44%;
-            height: 400px;
-            border-radius: 18px;
-            margin-left: 6%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-            flex-shrink: 0;
-        }
-
-        .section-visual i {
-            font-size: 5rem;
-            opacity: 0.92;
-        }
-
-        .section-visual .visual-label {
-            font-size: 0.9rem;
-            margin-top: 1rem;
-            opacity: 0.75;
-            font-weight: 500;
-            text-align: center;
-            padding: 0 1.5rem;
-        }
-
-        /* Section backgrounds and visual colors */
-        .section-visual--image {
-            background: none;
-            box-shadow: none;
-        }
-
-        .section-visual--image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
-            filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
-        }
-
-        /* All sections: no background, overflow visible for image bleed */
-        #introduction,
-        #capture,
-        #learn,
-        #duel,
-        #community {
-            background: #f8f9fa;
-            overflow: visible;
-        }
-
-        .section-visual--image {
-            position: absolute;
-            right: 5%;
-            top: 2rem;
-            width: 46%;
-            height: 130%;
-            background: none;
-            box-shadow: none;
-            border-radius: 0;
-            margin: 0;
-            padding-top: 4rem;
-            justify-content: flex-start;
-            align-items: center;
-        }
-
-        .section-visual--image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: top center;
-            border-radius: 0;
-            filter: drop-shadow(-8px 16px 32px rgba(0,0,0,0.14));
-        }
-
-        /* Hero banner (first slide) */
-        .content h1.hero-title {
-            font-size: clamp(4.5rem, 13vw, 8.5rem);
-            font-weight: 800;
-            color: #186FF6;
-            line-height: 1;
-            letter-spacing: -2px;
-            margin-bottom: 1rem;
-        }
-
-        .hero-script {
-            display: block;
-            font-family: 'La Belle Aurore', cursive;
-            font-weight: 400;
-            font-size: clamp(1.7rem, 4.5vw, 2.8rem);
-            color: #1a1a2e;
-            letter-spacing: 0;
-            margin-top: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        /* Intro cat resting at the bottom */
-        .intro-cat {
-            position: absolute;
-            bottom: -0.4rem;
-            right: 4%;
-            width: min(28vw, 360px);
-            height: auto;
-            z-index: 1;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        /* Scroll down arrow */
-        .scroll-down {
-            position: absolute;
-            bottom: 26px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #186FF6;
-            font-size: 1.1rem;
-            animation: bounce 2s ease-in-out infinite;
-            cursor: pointer;
-            z-index: 10;
-            opacity: 0.5;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(7px); }
-        }
-
-        /* Scroll indicator dots */
-        .scroll-indicator {
-            position: fixed;
-            right: 22px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .indicator-dot {
-            position: relative;
-            width: 9px;
-            height: 9px;
-            background-color: #ccc;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .indicator-dot::after {
-            content: attr(data-label);
-            position: absolute;
-            right: 18px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(26, 26, 46, 0.8);
-            color: white;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.72rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s;
-        }
-
-        .indicator-dot:hover::after { opacity: 1; }
-
-        .indicator-dot.active {
-            background-color: #186FF6;
-            transform: scale(1.5);
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1a1a2e;
-            color: #ddd;
-            padding: 4rem 5% 2rem;
-            scroll-snap-align: start;
-            position: relative;
-            z-index: 1;
-            min-height: 45vh;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 2.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-section {
-            flex: 1;
-            min-width: 180px;
-        }
-
-        .footer-section h3 {
-            font-size: 1rem;
-            margin-bottom: 1.1rem;
-            color: white;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-section p {
-            margin-bottom: 0.6rem;
-            color: #aaa;
-            font-size: 0.88rem;
-        }
-
-        .footer-links a {
-            display: block;
-            color: #aaa;
-            text-decoration: none;
-            margin-bottom: 0.5rem;
-            font-size: 0.88rem;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: white; }
-
-        .app-badges {
-            display: flex;
-            gap: 8px;
-            margin-top: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .app-badge {
-            background-color: #2a2a45;
-            padding: 8px 14px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 9px;
-            width: 150px;
-            max-width: 100%;
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.2s;
-            border: 1px solid #3a3a5a;
-        }
-
-        .app-badge:hover { background-color: #35355a; }
-        .app-badge i { font-size: 1.5rem; }
-
-        .app-badge .badge-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.1;
-            text-align: left;
-        }
-
-        .app-badge .badge-text small { font-size: 0.62rem; opacity: 0.75; }
-        .app-badge .badge-text span { font-size: 0.9rem; font-weight: 600; }
-
-        .copyright {
-            text-align: center;
-            padding-top: 1.8rem;
-            border-top: 1px solid #2a2a45;
-            color: #555;
-            font-size: 0.82rem;
-        }
-
-        /* Responsive — tablet & mobile unified */
-        @media (max-width: 992px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .scroll-indicator { right: 10px; }
-            .nav-right .cta-button { display: none; }
-            .nav-right .cta-mobile { display: inline-block; padding: 0.5rem 1rem; font-size: 0.82rem; }
-            .content .cta-button { display: none; }
-            .mode-option { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
-            .intro-cat { width: 46vw; right: 4px; opacity: 0.9; }
-
-            section {
-                padding: 0 1.5rem;
-                align-items: flex-start;
-                min-height: 100svh;
-                height: auto;
-                overflow: visible;
-            }
-
-            #introduction,
-            #capture,
-            #learn,
-            #duel,
-            #community {
-                overflow: visible;
-            }
-
-            /* Intro slide: vertically centered content on mobile */
-            #introduction { align-items: center; }
-            #introduction .slide-container { justify-content: center; padding-top: 0; }
-
-            .slide-container {
-                position: relative;
-                height: auto;
-                flex-direction: column;
-                justify-content: flex-start;
-                padding: 5.8rem 1.5rem 2rem;
-                overflow: visible;
-            }
-
-            .content {
-                width: 100%;
-                flex-shrink: 0;
-            }
-
-            .content h1 { font-size: 2rem; }
-            .content h2 { font-size: 1.7rem; margin-bottom: 0.8rem; text-align: center; }
-            .content p { max-width: 100%; font-size: 0.95rem; margin-bottom: 0.9rem; }
-            .stats { gap: 1.5rem; }
-
-            /* Centered tag chip above the title on mobile */
-            .content .section-tag {
-                display: block;
-                width: fit-content;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            /* Compact feature list to leave more room for the image */
-            .feature-list { margin-bottom: 0.9rem; }
-            .feature-list li { padding: 0.2rem 0; font-size: 0.9rem; }
-
-            .section-visual--image {
-                position: static;
-                flex: none;
-                min-height: 0;
-                height: auto;
-                width: 100%;
-                margin: 1rem 0 0;
-                padding: 0 0.5rem;
-                overflow: visible;
-            }
-
-            .section-visual--image img {
-                width: 100%;
-                height: auto;
-                object-fit: contain;
-                object-position: top center;
-                filter: none;
-            }
-
-        }
-    </style>
+  ]
+}
+</script>
+
+<style>
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/inter-800.woff2) format("woff2"); }
+
+:root {
+  --blue: #0D6EFD;        /* app primary: buttons, big accents */
+  --blue-dark: #0A58CA;   /* blue text on light backgrounds (AA) */
+  --blue-soft: #E8F0FF;
+  --ink: #1D1D1F;
+  --muted: #5C636A;       /* app gray #6C757D, one notch darker for AA on #F8F9FA */
+  --page: #F8F9FA;
+  --white: #FFFFFF;
+  --line: #E6E8EC;
+  --orange: #F4AB1F;
+  --prune: #20001A;
+  --creme: #F6E8D9;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(0,0,0,.07);
+  --wrap: 1120px;
+  --zh: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue-dark); }
+h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { text-wrap: pretty; }
+h1 { font-size: clamp(2.4rem, 6.2vw, 4.2rem); font-weight: 800; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; }
+h3 { font-size: 1.15rem; font-weight: 800; }
+p { margin: 0; }
+.zh { font-family: var(--zh); font-weight: 700; letter-spacing: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 34em; }
+.blue { color: var(--blue); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+section[id], span[id] { scroll-margin-top: 76px; }
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.header.scrolled { border-bottom-color: var(--line); }
+.header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; min-height: 44px; }
+.brand img { width: 36px; height: 36px; }
+.nav { display: flex; gap: 4px; margin-right: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 12px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { background: var(--page); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-weight: 800; font-size: .95rem;
+  text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
+  transition: background .15s, transform .15s;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn:active { transform: scale(.97); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; cursor: pointer; color: var(--ink); padding: 0; align-items: center; justify-content: center; }
+.menu-btn:hover { background: var(--page); }
+
+/* ---------- Store buttons ---------- */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 8px 20px 8px 16px; border-radius: 14px;
+  background: var(--ink); color: #fff; text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.store:hover { background: #000; }
+.store:active { transform: scale(.97); }
+.store svg { width: 26px; height: 26px; flex: none; }
+.store span { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.store small { font-size: .7rem; font-weight: 400; opacity: .85; }
+.store b { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+
+/* ---------- Phone frame (one style everywhere) ---------- */
+.phone {
+  --w: 270px;
+  position: relative;
+  width: var(--w);
+  flex: none;
+  padding: calc(var(--w) * .032);
+  border-radius: calc(var(--w) * .15);
+  background: #1D1D1F;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06) inset, 0 28px 60px -24px rgba(13,40,90,.45), 0 8px 20px rgba(0,0,0,.10);
+}
+.phone img {
+  width: 100%; height: auto; aspect-ratio: 1170 / 2532;
+  border-radius: calc(var(--w) * .12);
+  background: #e9ecef;
+}
+.duo { display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
+.duo .phone { --w: 250px; }
+.duo .phone:nth-child(2) { margin-top: 64px; }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(180deg, var(--white) 0%, var(--blue-soft) 100%); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding-top: 56px; }
+.hero-text { padding-bottom: 72px; }
+.hero h1 { margin-bottom: 20px; }
+.hero .lede { margin-bottom: 32px; }
+.web-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-weight: 600; color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.hero .fine { margin-top: 4px; font-size: .92rem; color: var(--muted); }
+.hero-visual { display: flex; justify-content: center; padding-top: 110px; align-self: end; }
+.hero-visual .phone { --w: 290px; margin-bottom: -150px; }
+.phone-cat { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 84%; transform: translateX(-50%); pointer-events: none; }
+.phone .phone-cat { border-radius: 0; background: none; aspect-ratio: auto; }
+
+/* ---------- Generic section ---------- */
+.section { padding: 104px 0; }
+.section--page { background: var(--page); }
+.eyebrow { display: inline-block; margin-bottom: 14px; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); }
+.section-head { max-width: 640px; margin-bottom: 48px; }
+.section-head h2 { margin-bottom: 14px; }
+.center { text-align: center; margin-left: auto; margin-right: auto; }
+.center .lede { margin-left: auto; margin-right: auto; }
+
+/* ---------- How it works ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.step { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; font-size: 1.15rem; margin-bottom: 18px; }
+.step h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.step p { color: var(--muted); }
+
+/* ---------- Feature rows ---------- */
+.feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
+.feature--flip .feature-text { order: 2; }
+.feature-text h2 { margin-bottom: 16px; }
+.feature-text .lede { max-width: 30em; }
+
+/* ---------- Characters (prune & creme) ---------- */
+.chars { background: var(--prune); color: var(--creme); }
+.chars .eyebrow { color: var(--orange); }
+.chars .lede { color: rgba(246,232,217,.85); }
+.chars .feature { grid-template-columns: 1.1fr .9fr; }
+.morph {
+  position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-top: 36px;
+  border-radius: 24px; background: #33102B;
+}
+.morph-item { position: absolute; inset: 0; display: grid; place-items: center; }
+.morph-item img, .morph-item .glyph { grid-area: 1 / 1; }
+.morph-item img { width: 72%; height: 72%; opacity: 0; }
+.morph-item .glyph { font-family: var(--zh); font-weight: 700; font-size: 170px; line-height: 1; color: var(--creme); opacity: 0; }
+.morph-item .cap { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: .9rem; color: rgba(246,232,217,.85); opacity: 0; }
+.morph-item .cap .zh { color: var(--orange); }
+.morph-still { display: none; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; max-width: 420px; list-style: none; padding: 0; }
+.morph-still li { background: #33102B; border-radius: 16px; padding: 14px 8px; text-align: center; font-size: .85rem; color: rgba(246,232,217,.85); }
+.morph-still img { width: 64px; height: 64px; margin: 0 auto 4px; }
+.morph-still .zh { display: block; font-size: 2.4rem; line-height: 1.2; color: var(--creme); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .morph-item img { animation: ancient 12s infinite both; }
+  .morph-item .glyph, .morph-item .cap { animation: modern 12s infinite both; }
+  /* delays after the shorthands, which would otherwise reset them */
+  .morph .morph-item:nth-child(2) > * { animation-delay: 4s; }
+  .morph .morph-item:nth-child(3) > * { animation-delay: 8s; }
+}
+@keyframes ancient {
+  0%   { opacity: 0; transform: scale(.92); filter: blur(0); }
+  3%   { opacity: 1; transform: scale(1); }
+  13%  { opacity: 1; transform: scale(1); filter: blur(0); }
+  18%  { opacity: 0; transform: scale(1.06); filter: blur(8px); }
+  100% { opacity: 0; }
+}
+@keyframes modern {
+  0%, 13% { opacity: 0; transform: scale(.94); filter: blur(8px); }
+  18%  { opacity: 1; transform: scale(1); filter: blur(0); }
+  30%  { opacity: 1; transform: scale(1); }
+  33.3%{ opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph { display: none; }
+  .morph-still { display: grid; }
+}
+
+/* ---------- Packs ---------- */
+.packs-layout { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
+.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 32px 0 0; }
+.pack { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.pack-top { height: 84px; display: flex; align-items: center; padding: 0 18px; }
+.pack-top .zh { font-size: 2.3rem; line-height: 1; }
+.pack-body { padding: 14px 18px 18px; }
+.pack h3 { font-size: 1.02rem; margin-bottom: 4px; letter-spacing: -0.01em; }
+.pack p { font-size: .9rem; color: var(--muted); }
+.t1 { background: #E3FAF7; color: #0F766E; }
+.t2 { background: #FDECEC; color: #B42318; }
+.t3 { background: #FFF4D6; color: #9A5B00; }
+.t4 { background: #F5E9FF; color: #7A2BB8; }
+.t5 { background: #E6F7EC; color: #1E7B45; }
+.t6 { background: var(--blue-soft); color: var(--blue-dark); }
+
+/* ---------- Pricing ---------- */
+.period { display: inline-flex; padding: 4px; margin-bottom: 36px; border-radius: 999px; background: var(--white); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.period button {
+  min-height: 44px; padding: 8px 22px; border: 0; border-radius: 999px; background: none;
+  font: inherit; font-weight: 600; font-size: .95rem; color: var(--muted); cursor: pointer;
+}
+.period button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 20px; }
+.plan { background: var(--white); border-radius: 20px; box-shadow: var(--shadow); padding: 32px; text-align: left; border: 2px solid var(--line); }
+.plan--pro { border-color: var(--blue); }
+.plan h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.price { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.price small { font-size: 1rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.price-note { min-height: 1.5em; font-size: .9rem; color: var(--muted); margin: 4px 0 22px; }
+.plan ul { list-style: none; padding: 0; margin: 0 0 26px; }
+.plan li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+.plan li:first-child { border-top: 0; }
+.plan li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.plan li.no { color: var(--muted); }
+.plan .btn { width: 100%; }
+.plan--free .btn { background: var(--blue-soft); color: var(--blue-dark); }
+.plan--free .btn:hover { background: #d6e4ff; }
+.pricing-fine { margin-top: 24px; font-size: .88rem; color: var(--muted); }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 760px; margin: 0 auto; }
+.faq details { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 16px 22px; font-weight: 600; font-size: 1.05rem; border-radius: var(--radius);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid var(--blue-dark); border-bottom: 2.5px solid var(--blue-dark); transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.faq details p { padding: 0 22px 20px; color: var(--muted); }
+
+/* ---------- Final CTA ---------- */
+.final { background: var(--blue); color: #fff; text-align: center; padding: 96px 0 0; overflow: hidden; }
+.final h2 { margin-bottom: 14px; }
+.final h2 .zh { display: block; font-size: 1.5em; margin-bottom: 6px; }
+.final p { font-size: 1.15rem; margin-bottom: 32px; }
+.final .stores { justify-content: center; }
+.final .web-link { color: #fff; }
+.final-cat { width: min(420px, 80vw); margin: 40px auto 0; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: rgba(255,255,255,.8); padding: 40px 0; font-size: .92rem; }
+.footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.footer nav ul { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.footer a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 8px; }
+.footer a:hover { text-decoration: underline; }
+.footer .brand { color: #fff; font-size: 1.05rem; padding: 0; }
+.footer .brand img { width: 30px; height: 30px; }
+
+/* ---------- Reveal on scroll (JS only, motion OK) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
+  .header .wrap { gap: 8px; }
+  .nav.open {
+    display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--white); border-bottom: 1px solid var(--line); padding: 8px 12px 16px; gap: 2px;
+    box-shadow: 0 12px 24px rgba(0,0,0,.06);
+  }
+  .nav.open a { font-size: 1.05rem; padding: 12px; }
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; gap: 0; padding-top: 40px; }
+  .hero-text { padding-bottom: 8px; }
+  .hero .lede { margin-left: auto; margin-right: auto; }
+  .hero .stores { justify-content: center; }
+  .hero-visual { padding-top: 96px; }
+  .hero-visual .phone { --w: 260px; margin-bottom: -170px; }
+  .feature, .chars .feature, .packs-layout { grid-template-columns: 1fr; gap: 40px; }
+  .feature--flip .feature-text { order: 0; }
+  .feature-text, .section-head, .packs-intro { text-align: center; margin-left: auto; margin-right: auto; }
+  .feature-text .lede, .packs-intro .lede { margin-left: auto; margin-right: auto; }
+  .morph, .morph-still { margin-left: auto; margin-right: auto; }
+  .steps { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .packs-layout > .phone { justify-self: center; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .section { padding: 72px 0; }
+  .header .btn { padding: 10px 16px; font-size: .9rem; }
+  .brand span { display: none; }
+  .hero-visual .phone { --w: 62vw; margin-bottom: -40vw; }
+  .duo { gap: 12px; }
+  .duo .phone { --w: 42vw; }
+  .duo .phone:nth-child(2) { margin-top: 40px; }
+  .duo .phone:only-child { --w: 62vw; }
+  .packs { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pack-top { height: 68px; padding: 0 14px; }
+  .pack-body { padding: 12px 14px 14px; }
+  .plans { grid-template-columns: 1fr; }
+  .plan { padding: 26px 22px; }
+  .morph-item .glyph { font-size: 140px; }
+  .footer .wrap { flex-direction: column; align-items: flex-start; }
+  .store { flex: 1 1 200px; justify-content: center; }
+}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="nav-left">
-        <a href="#introduction" class="logo" aria-label="Jiayou home">
-            <img src="Icon app.png" alt="Jiayou">
-        </a>
-        <div class="nav-links">
-            <a href="#capture" class="nav-link">Capture</a>
-            <a href="#learn" class="nav-link">Learn</a>
-            <a href="#duel" class="nav-link">Duel</a>
-            <a href="#community" class="nav-link">Community</a>
-        </div>
-        </div>
-        <div class="nav-right">
-            <div class="mode-toggle" role="tablist" aria-label="Switch between student and mentor">
-                <a href="index.html" class="mode-option active" aria-current="page"><i class="fas fa-user-graduate"></i> Student</a>
-                <a href="mentor.html" class="mode-option"><i class="fas fa-chalkboard-user"></i> Mentor</a>
-            </div>
-            <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Register for free</a>
-            <a href="https://app.jiayou.fr" class="cta-button cta-mobile" target="_blank">Register for free</a>
-            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.960-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.490 1.490 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.600l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.450.195a1.466 1.466 0 0 0-.946-.179l11.040 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.540-3.230-3.210z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E8F0FF"/><path d="M5.8 10.3l2.7 2.7 5.7-5.9" fill="none" stroke="#0A58CA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#F1F3F5"/><path d="M6.5 10h7" stroke="#5C636A" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Jiayou, back to top">
+      <img src="/img/cat-96.webp" width="36" height="36" alt="">
+      <span>Jiayou</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#packs">Packs</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#get" class="btn">Get the app</a>
+  </div>
+</header>
 
-    <div class="mobile-menu" id="mobile-menu">
-        <a href="#capture">Capture</a>
-        <a href="#learn">Learn</a>
-        <a href="#duel">Duel</a>
-        <a href="#community">Community</a>
-        <a href="https://app.jiayou.fr" target="_blank">Connect / Register</a>
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-title">Learn the Chinese you <span class="blue">actually come across.</span></h1>
+        <p class="lede">Save the words you meet in real life. Play with them until they stick.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=fr.jiayou.app" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+        <a class="web-link" href="https://app.jiayou.fr">Or use it in your browser</a>
+        <p class="fine">Free to download. iPhone, Android and web.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="phone">
+          <img class="phone-cat" src="/img/cat-sleep.webp" srcset="/img/cat-sleep.webp 500w, /img/cat-sleep-2x.webp 1000w" sizes="250px" width="500" height="202" alt="">
+          <img src="/img/shots/home-585.webp" srcset="/img/shots/home-585.webp 585w, /img/shots/home.webp 1170w" sizes="(max-width: 600px) 62vw, 290px" width="585" height="1266" fetchpriority="high" alt="Jiayou home screen: a search bar that says Search a word, under the words Start capturing.">
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="scroll-indicator">
-        <div class="indicator-dot active" data-section="introduction" data-label="Home"></div>
-        <div class="indicator-dot" data-section="capture" data-label="Capture"></div>
-        <div class="indicator-dot" data-section="learn" data-label="Learn"></div>
-        <div class="indicator-dot" data-section="duel" data-label="Duel"></div>
-        <div class="indicator-dot" data-section="community" data-label="Community"></div>
+  <!-- 2. How it works -->
+  <section class="section section--page" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">Three steps. Your words only.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Capture</h3>
+          <p>Heard a word? Look it up and keep it.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Practice</h3>
+          <p>Short quizzes, made only from your words.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Play</h3>
+          <p>Challenge a friend and see who remembers more.</p>
+        </li>
+      </ol>
     </div>
+  </section>
 
-    <div class="main-container" id="main-container">
-        <main>
-            
-            <section id="introduction" aria-label="Introduction">
-                <div class="slide-container active">
-                    <div class="content" style="width: 100%; max-width: 760px; margin: 0 auto; text-align: center;">
-                        <h1 class="hero-title">Jiayou<span class="hero-script">Boost your vocabulary</span></h1>
-                        <p style="margin-left: auto; margin-right: auto;">Capture any word, master it with smart quizzes, challenge your friends in duels, and learn together with a growing community — all in one pocket-sized app.</p>
-                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Start learning Chinese free</a>
-                        <div class="app-badges" style="justify-content: center; margin-top: 1.4rem;">
-                            <a href="https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065" target="_blank" rel="noopener" class="app-badge" aria-label="Download on the App Store">
-                                <i class="fab fa-apple"></i>
-                                <span class="badge-text"><small>Download on the</small><span>App Store</span></span>
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=fr.jiayou.app" target="_blank" rel="noopener" class="app-badge" aria-label="Get it on Google Play">
-                                <i class="fab fa-google-play"></i>
-                                <span class="badge-text"><small>Get it on</small><span>Google Play</span></span>
-                            </a>
-                            <a href="https://app.jiayou.fr" target="_blank" rel="noopener" class="app-badge" aria-label="Open the web app (PWA)">
-                                <i class="fas fa-globe"></i>
-                                <span class="badge-text"><small>Open the</small><span>Web PWA</span></span>
-                            </a>
-                        </div>
-                        <p style="margin-top: 1.2rem; font-size: 0.85rem; color: #999;">Free to start · iOS, Android &amp; Web</p>
-                    </div>
-                </div>
-                <img class="intro-cat" src="Chat.svg" alt="" aria-hidden="true">
-                <div class="scroll-down" onclick="scrollToNextSection()">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </section>
-
-            <section id="capture" aria-label="Capture words">
-                <div class="slide-container">
-                    <div class="content">
-                        <span class="section-tag">Capture</span>
-                        <h2>Capture every word you learn — in English or Chinese</h2>
-                        <p>Save any word you come across while learning, in English or Chinese — two languages supported for now — and build your own personalized vocabulary database: the exact words you want to master.</p>
-                        <ul class="feature-list">
-                            <li>Break down the individual meaning of each character</li>
-                            <li>Listen to every word with built-in voice-over</li>
-                        </ul>
-                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Add your first word</a>
-                    </div>
-                    <div class="section-visual section-visual--image">
-                        <picture>
-                            <source srcset="capture.webp" type="image/webp">
-                            <img src="capture.webp" alt="Jiayou app — adding a Chinese word and reviewing it as a flashcard with pinyin and meaning" loading="lazy" width="1200" height="1287">
-                        </picture>
-                    </div>
-                </div>
-                <div class="scroll-down" onclick="scrollToNextSection()">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </section>
-
-            <section id="learn" aria-label="Learn and quiz">
-                <div class="slide-container">
-                    <div class="content">
-                        <span class="section-tag">Learn &amp; quiz</span>
-                        <h2>Personalized quizzes that track your progress</h2>
-                        <p>Quiz yourself on your own vocabulary and follow detailed stats on your performance. Every quiz is highly customizable, so you can target your difficulties or your study program:</p>
-                        <ul class="feature-list">
-                            <li>Quiz your failed words to turn weak spots into wins</li>
-                            <li>Quiz by level to follow your HSK program</li>
-                            <li>Quiz by word pack to drill a specific theme</li>
-                        </ul>
-                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Start a quiz</a>
-                    </div>
-                    <div class="section-visual section-visual--image">
-                        <picture>
-                            <source srcset="learn.webp" type="image/webp">
-                            <img src="learn.webp" alt="Jiayou app — statistics dashboard and quiz settings with HSK levels, difficulty and number of words" loading="lazy" width="1200" height="1287">
-                        </picture>
-                    </div>
-                </div>
-                <div class="scroll-down" onclick="scrollToNextSection()">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </section>
-
-            <section id="duel" aria-label="Duel your friends">
-                <div class="slide-container">
-                    <div class="content">
-                        <span class="section-tag">Duels</span>
-                        <h2>Compete with your friends and climb the ranks</h2>
-                        <p>Start the competition against your friends, bet your Jiacoins on the outcome, and climb the worldwide leaderboard of learners. Learning Chinese has never been this competitive.</p>
-                        <ul class="feature-list">
-                            <li>Fully customizable duels</li>
-                            <li>Interactive worldwide leaderboards</li>
-                            <li>Duel history and score statistics tracking</li>
-                        </ul>
-                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Start a duel</a>
-                    </div>
-                    <div class="section-visual section-visual--image">
-                        <picture>
-                            <source srcset="duels.webp" type="image/webp">
-                            <img src="duels.webp" alt="Jiayou app — duels leaderboard and a head-to-head match result between two players" loading="lazy" width="1200" height="1287">
-                        </picture>
-                    </div>
-                </div>
-                <div class="scroll-down" onclick="scrollToNextSection()">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </section>
-
-            <section id="community" aria-label="Community of learners">
-                <div class="slide-container">
-                    <div class="content">
-                        <span class="section-tag">Community</span>
-                        <h2>Learn the Chinese people actually speak</h2>
-                        <p>Discover word packs created by the community and tap into everyone's experience to learn the language as it's really used on the ground — no more textbook phrasings nobody actually says.</p>
-                        <ul class="feature-list">
-                            <li>A marketplace of word packs shared by users</li>
-                            <li>Real-world vocabulary: slang, buzzwords and everyday expressions</li>
-                            <li>Create and share your own packs with the community</li>
-                        </ul>
-                        <a href="https://app.jiayou.fr" class="cta-button" target="_blank">Explore the JiaStore</a>
-                    </div>
-                    <div class="section-visual section-visual--image">
-                        <picture>
-                            <source srcset="community.webp" type="image/webp">
-                            <img src="community.webp" alt="Jiayou JiaStore — community-made Chinese vocabulary word packs with previews and prices" loading="lazy" width="1200" height="1287">
-                        </picture>
-                    </div>
-                </div>
-            </section>
-
-            <footer>
-                <div class="footer-content">
-                    <div class="footer-section">
-                        <h3>Jiayou</h3>
-                        <p>Free Chinese learning app to build vocabulary, master HSK levels, and practice Mandarin with flashcards and quizzes.</p>
-                    </div>
-                    <div class="footer-section">
-                        <h3>Learn Chinese</h3>
-                        <div class="footer-links">
-                            <a href="#capture">Capture Chinese Words</a>
-                            <a href="#learn">Flashcards & Quizzes</a>
-                            <a href="#duel">Vocabulary Duels</a>
-                            <a href="#community">Community Word Packs</a>
-                        </div>
-                    </div>
-                    <div class="footer-section">
-                        <h3>Contact</h3>
-                        <p><i class="fas fa-envelope" style="margin-right: 8px; color: #4a6cf7;"></i>info@jiayou.fr</p>
-                        <p><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: #4a6cf7;"></i>Paris, FR</p>
-                    </div>
-                    <div class="footer-section">
-                        <h3>Get the App</h3>
-                        <p>Learn Chinese anywhere — on iOS and Android.</p>
-                        <div class="app-badges">
-                            <a href="https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065" target="_blank" rel="noopener" class="app-badge" aria-label="Download on the App Store">
-                                <i class="fab fa-apple"></i>
-                                <span class="badge-text"><small>Download on the</small><span>App Store</span></span>
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=fr.jiayou.app" target="_blank" rel="noopener" class="app-badge" aria-label="Get it on Google Play">
-                                <i class="fab fa-google-play"></i>
-                                <span class="badge-text"><small>Get it on</small><span>Google Play</span></span>
-                            </a>
-                            <a href="https://app.jiayou.fr" target="_blank" rel="noopener" class="app-badge" aria-label="Open the web app (PWA)">
-                                <i class="fas fa-globe"></i>
-                                <span class="badge-text"><small>Open the</small><span>Web PWA</span></span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="copyright">
-                    <p>&copy; 2026 Jiayou. All rights reserved.</p>
-                </div>
-            </footer>
-        </main>
+  <!-- 3. Capture & collection -->
+  <section class="section" id="capture" aria-labelledby="capture-title">
+    <div class="wrap feature">
+      <div class="feature-text reveal">
+        <span class="eyebrow">Capture</span>
+        <h2 id="capture-title">Your words. Not a textbook's.</h2>
+        <p class="lede">Search in Chinese, pinyin or English. One tap and the word joins your collection, with audio, pinyin and translation. Already have a list? Import it.</p>
+      </div>
+      <div class="duo reveal">
+        <div class="phone"><img src="/img/shots/capture-585.webp" srcset="/img/shots/capture-585.webp 585w, /img/shots/capture.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Search result for 朋友, péngyou, friend, with a Capture button."></div>
+        <div class="phone"><img src="/img/shots/collection-585.webp" srcset="/img/shots/collection-585.webp 585w, /img/shots/collection.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="A word card in the collection: 火锅, huǒguō, hot pot, HSK 5."></div>
+      </div>
     </div>
+  </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const sections = document.querySelectorAll('section');
-            const slideContainers = document.querySelectorAll('.slide-container');
-            const indicatorDots = document.querySelectorAll('.indicator-dot');
-            const mainContainer = document.getElementById('main-container');
-            const hamburgerBtn = document.getElementById('hamburger-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+  <!-- 4. Quiz -->
+  <section class="section section--page" id="learn" aria-labelledby="learn-title">
+    <div class="wrap feature feature--flip">
+      <div class="feature-text reveal">
+        <span class="eyebrow">Quiz</span>
+        <h2 id="learn-title">Five minutes. Only the words you need.</h2>
+        <p class="lede">Pick pinyin, characters or reading. Choose your HSK level, or go straight to the words you keep forgetting.</p>
+      </div>
+      <div class="duo reveal">
+        <div class="phone"><img src="/img/shots/quiz-settings-585.webp" srcset="/img/shots/quiz-settings-585.webp 585w, /img/shots/quiz-settings.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Quiz settings: Pinyin, Characters or Reading mode, HSK levels 1 to 6, words to work on, and number of words."></div>
+        <div class="phone"><img src="/img/shots/quiz-play-585.webp" srcset="/img/shots/quiz-play-585.webp 585w, /img/shots/quiz-play.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="A quiz question: how do you say friend in pinyin? Answer: péngyou, marked correct."></div>
+      </div>
+    </div>
+  </section>
 
-            let currentSection = 0;
-            let ticking = false;
+  <!-- 5. Characters -->
+  <section class="section chars" id="characters" aria-labelledby="chars-title">
+    <div class="wrap feature">
+      <div class="feature-text reveal">
+        <span class="eyebrow">Characters</span>
+        <h2 id="chars-title">Every character has a story.</h2>
+        <p class="lede">Tap a character to see what it means, how to write it, and what it looked like 3,000 years ago.</p>
+        <div class="morph" role="img" aria-label="Ancient drawings of a mountain, water and fire turning into the characters 山, 水 and 火.">
+          <div class="morph-item" aria-hidden="true">
+            <img src="/img/oracle/montagne-oracle-creme.svg" width="250" height="250" alt="">
+            <span class="glyph" lang="zh-Hans">山</span>
+            <span class="cap"><span class="zh" lang="zh-Hans">山</span> shān · mountain</span>
+          </div>
+          <div class="morph-item" aria-hidden="true">
+            <img src="/img/oracle/eau-oracle-creme.svg" width="250" height="250" alt="">
+            <span class="glyph" lang="zh-Hans">水</span>
+            <span class="cap"><span class="zh" lang="zh-Hans">水</span> shuǐ · water</span>
+          </div>
+          <div class="morph-item" aria-hidden="true">
+            <img src="/img/oracle/feu-oracle-creme.svg" width="250" height="250" alt="">
+            <span class="glyph" lang="zh-Hans">火</span>
+            <span class="cap"><span class="zh" lang="zh-Hans">火</span> huǒ · fire</span>
+          </div>
+        </div>
+        <ul class="morph-still" aria-label="Ancient drawings and the characters they became">
+          <li><img src="/img/oracle/montagne-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of a mountain"><span class="zh" lang="zh-Hans">山</span>mountain</li>
+          <li><img src="/img/oracle/eau-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of water"><span class="zh" lang="zh-Hans">水</span>water</li>
+          <li><img src="/img/oracle/feu-oracle-creme.svg" width="64" height="64" alt="Ancient drawing of fire"><span class="zh" lang="zh-Hans">火</span>fire</li>
+        </ul>
+      </div>
+      <div class="duo reveal">
+        <div class="phone"><img src="/img/shots/character-585.webp" srcset="/img/shots/character-585.webp 585w, /img/shots/character.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Character card for 休, xiū, to rest: a person leaning against a tree."></div>
+      </div>
+    </div>
+  </section>
 
-            // Hamburger toggle
-            hamburgerBtn.addEventListener('click', () => {
-                hamburgerBtn.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-            });
+  <!-- 6. Duels -->
+  <section class="section" id="duel" aria-labelledby="duel-title">
+    <div class="wrap feature">
+      <div class="feature-text reveal">
+        <span class="eyebrow">Duels</span>
+        <h2 id="duel-title">Your friends are learning too. Beat them.</h2>
+        <p class="lede">Send a duel, play your round when you want, and climb the leaderboard. No friends around? We'll find you a player at your level.</p>
+      </div>
+      <div class="duo reveal">
+        <div class="phone"><img src="/img/shots/duel-585.webp" srcset="/img/shots/duel-585.webp 585w, /img/shots/duel.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Duel result: Alex wins 9 to 8 against Leo, with a Rematch button."></div>
+        <div class="phone"><img src="/img/shots/leaderboard-585.webp" srcset="/img/shots/leaderboard-585.webp 585w, /img/shots/leaderboard.webp 1170w" sizes="(max-width: 600px) 42vw, 250px" width="585" height="1266" loading="lazy" decoding="async" alt="Leaderboard with players Mia, Alex, Leo and Sofia ranked by win ratio."></div>
+      </div>
+    </div>
+  </section>
 
-            // Close mobile menu on link click
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    hamburgerBtn.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                });
-            });
+  <!-- 7. Packs -->
+  <section class="section section--page" id="packs" aria-labelledby="packs-title">
+    <span id="community" aria-hidden="true"></span>
+    <div class="wrap packs-layout">
+      <div>
+        <div class="packs-intro reveal">
+          <span class="eyebrow">JiaStore</span>
+          <h2 id="packs-title">The Chinese people really speak.</h2>
+          <p class="lede" style="margin-top:16px">Slang, restaurants, taxis, internships, HSK. Grab a pack made by the community, or create your own.</p>
+        </div>
+        <ul class="packs reveal">
+          <li class="pack"><div class="pack-top t1"><span class="zh" lang="zh-Hans" aria-hidden="true">潮</span></div><div class="pack-body"><h3>Talk like Gen Z</h3><p>17 words</p></div></li>
+          <li class="pack"><div class="pack-top t2"><span class="zh" lang="zh-Hans" aria-hidden="true">吃</span></div><div class="pack-body"><h3>Restaurant essential</h3><p>33 words</p></div></li>
+          <li class="pack"><div class="pack-top t3"><span class="zh" lang="zh-Hans" aria-hidden="true">车</span></div><div class="pack-body"><h3>Take a taxi</h3><p>24 words</p></div></li>
+          <li class="pack"><div class="pack-top t4"><span class="zh" lang="zh-Hans" aria-hidden="true">梗</span></div><div class="pack-body"><h3>Chinese buzzwords</h3><p>14 words</p></div></li>
+          <li class="pack"><div class="pack-top t5"><span class="zh" lang="zh-Hans" aria-hidden="true">工</span></div><div class="pack-body"><h3>Internship vocabulary</h3><p>25 words</p></div></li>
+          <li class="pack"><div class="pack-top t6"><span class="zh" lang="zh-Hans" aria-hidden="true">学</span></div><div class="pack-body"><h3>HSK 1 Pack</h3><p>293 words</p></div></li>
+        </ul>
+      </div>
+      <div class="phone reveal"><img src="/img/shots/store-585.webp" srcset="/img/shots/store-585.webp 585w, /img/shots/store.webp 1170w" sizes="(max-width: 600px) 62vw, 270px" width="585" height="1266" loading="lazy" decoding="async" alt="The JiaStore: packs like Talk like Gen Z, Restaurant essentials, HSK 1 Pack and Take a taxi."></div>
+    </div>
+  </section>
 
-            function activateSection(index) {
-                slideContainers.forEach(c => c.classList.remove('active'));
-                indicatorDots.forEach(d => d.classList.remove('active'));
-                if (slideContainers[index]) slideContainers[index].classList.add('active');
-                if (indicatorDots[index]) indicatorDots[index].classList.add('active');
-                currentSection = index;
+  <!-- 8. Pricing -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap center">
+      <div class="section-head center reveal" style="margin-bottom:28px">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Start free. Go further when you want.</h2>
+      </div>
+      <div class="period" role="group" aria-label="Billing period">
+        <button type="button" data-period="month" aria-pressed="false">Monthly</button>
+        <button type="button" data-period="year" aria-pressed="true">Yearly</button>
+      </div>
+      <div class="plans">
+        <article class="plan plan--free reveal" aria-labelledby="plan-free">
+          <h3 id="plan-free">Free</h3>
+          <p class="price">0 €</p>
+          <p class="price-note">Forever.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>600 words</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>3 quizzes a day</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>1 duel a day</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>3 packs in total</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>2 languages</li>
+            <li class="no"><svg aria-hidden="true"><use href="#i-no"/></svg><span><span class="sr-only">Not included: </span>HSK 4, 5 and 6 packs</span></li>
+            <li class="no"><svg aria-hidden="true"><use href="#i-no"/></svg><span><span class="sr-only">Not included: </span>Ghost mode</span></li>
+          </ul>
+          <a href="#get" class="btn">Start free</a>
+        </article>
+        <article class="plan plan--pro reveal" aria-labelledby="plan-pro">
+          <h3 id="plan-pro">Premium</h3>
+          <p class="price" aria-live="polite"><span id="price-amount">49.99 €</span> <small id="price-period">/ year</small></p>
+          <p class="price-note" id="price-note">About 4.17 € a month.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited words</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited quizzes</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited duels</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited packs</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited languages</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>HSK 4, 5 and 6 packs</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ghost mode: hide from the leaderboard</li>
+          </ul>
+          <a href="#get" class="btn">Get the app</a>
+        </article>
+      </div>
+      <p class="pricing-fine">Prices may vary by country and store. Cancel anytime.</p>
+    </div>
+  </section>
 
-                // Sync the top menu (and mobile menu) active state
-                const activeId = sections[index] ? sections[index].id : null;
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
-                });
-            }
+  <!-- 9. FAQ -->
+  <section class="section section--page" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is Jiayou free?</summary><p>Yes. Jiayou is free to download and you can start right away. The free plan gives you 600 words, 3 quizzes a day and 1 duel a day. Premium removes the limits.</p></details>
+        <details><summary>Do I need to know any Chinese?</summary><p>No. Search in English, grab a starter pack like HSK 1, and build from there.</p></details>
+        <details><summary>Does it cover HSK?</summary><p>Yes. Every word shows its HSK level and you can quiz by level. There are ready-made HSK packs too. HSK 4, 5 and 6 packs come with Premium.</p></details>
+        <details><summary>Can I import my own words?</summary><p>Yes. Paste a list from Notes, Pleco or a CSV file and it lands in your collection.</p></details>
+        <details><summary>Are chicken feet real money?</summary><p>No. Chicken feet are play money, never real cash. You earn them with quizzes, duels, invites and packs you sell, and you spend them in the JiaStore.</p></details>
+        <details><summary>Which languages can I learn?</summary><p>Jiayou is built for Chinese. You can also learn English and French, and the app is available in English, French and Chinese.</p></details>
+        <details><summary>Can I cancel Premium?</summary><p>Yes, anytime. You keep Premium until the end of the period you paid for, then you go back to the free plan.</p></details>
+      </div>
+    </div>
+  </section>
 
-            function scrollToNextSection() {
-                const next = Math.min(currentSection + 1, sections.length - 1);
-                sections[next].scrollIntoView({ behavior: 'smooth' });
-            }
+  <!-- 10. Final call -->
+  <section class="final" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <h2 id="get-title"><span class="zh" lang="zh-Hans">加油!</span> It means “you've got this.”</h2>
+      <p>Free to download. Your first word is one search away.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/us/app/jiayou-boost-your-vocabulary/id6797261065" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=fr.jiayou.app" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-play"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <a class="web-link" href="https://app.jiayou.fr">Or use it in your browser</a>
+      <img class="final-cat" src="/img/cat-sleep.webp" srcset="/img/cat-sleep.webp 500w, /img/cat-sleep-2x.webp 1000w" sizes="(max-width: 600px) 80vw, 420px" width="500" height="202" loading="lazy" decoding="async" alt="The Jiayou cat, asleep.">
+    </div>
+  </section>
+</main>
 
-            function scrollToSection(index) {
-                if (index >= 0 && index < sections.length) {
-                    sections[index].scrollIntoView({ behavior: 'smooth' });
-                    activateSection(index);
-                }
-            }
+<footer class="footer">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="/img/cat-96.webp" width="30" height="30" alt="" loading="lazy">Jiayou</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:info@jiayou.fr">Contact</a></li>
+        <li><a href="https://www.instagram.com/jiayou.app" rel="noopener">Instagram</a></li>
+        <li><a href="https://app.jiayou.fr/support">Support</a></li>
+        <li><a href="https://app.jiayou.fr/privacy">Privacy</a></li>
+        <li><a href="https://app.jiayou.fr/terms">Terms</a></li>
+        <li><a href="https://app.jiayou.fr/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Jiayou</p>
+  </div>
+</footer>
 
-            indicatorDots.forEach((dot, i) => {
-                dot.addEventListener('click', () => scrollToSection(i));
-            });
+<script>
+(function () {
+  document.documentElement.classList.add('js');
 
-            // Nav & mobile menu links
-            document.querySelectorAll('.nav-link, .mobile-menu a').forEach(link => {
-                link.addEventListener('click', e => {
-                    const href = link.getAttribute('href');
-                    if (href && href.startsWith('#')) {
-                        e.preventDefault();
-                        const targetIndex = Array.from(sections).findIndex(s => s.id === href.slice(1));
-                        if (targetIndex >= 0) scrollToSection(targetIndex);
-                    }
-                });
-            });
+  // Header border once the page scrolls
+  var header = document.querySelector('.header');
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-            mainContainer.addEventListener('scroll', () => {
-                if (ticking) return;
-                ticking = true;
-                requestAnimationFrame(() => {
-                    const scrollPos = mainContainer.scrollTop + mainContainer.clientHeight / 2;
-                    let newIndex = 0;
-                    let minDist = Infinity;
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('nav');
+  var setMenu = function (open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-                    sections.forEach((section, i) => {
-                        const dist = Math.abs(scrollPos - (section.offsetTop + section.offsetHeight / 2));
-                        if (dist < minDist) { minDist = dist; newIndex = i; }
-                    });
+  // Pricing period
+  var prices = {
+    month: { amount: '4.99 €', period: '/ month', note: 'Billed monthly.' },
+    year:  { amount: '49.99 €', period: '/ year',  note: 'About 4.17 € a month.' }
+  };
+  var buttons = document.querySelectorAll('.period button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = prices[b.dataset.period];
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      document.getElementById('price-amount').textContent = p.amount;
+      document.getElementById('price-period').textContent = p.period;
+      document.getElementById('price-note').textContent = p.note;
+    });
+  });
 
-                    if (newIndex !== currentSection) activateSection(newIndex);
-                    ticking = false;
-                });
-            });
-
-            document.addEventListener('keydown', e => {
-                if (e.key === 'ArrowDown' || e.key === ' ') {
-                    e.preventDefault();
-                    scrollToSection(Math.min(currentSection + 1, sections.length - 1));
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    scrollToSection(Math.max(currentSection - 1, 0));
-                } else if (e.key === 'Home') {
-                    e.preventDefault();
-                    scrollToSection(0);
-                } else if (e.key === 'End') {
-                    e.preventDefault();
-                    scrollToSection(sections.length - 1);
-                }
-            });
-
-            window.scrollToNextSection = scrollToNextSection;
-            activateSection(0);
-        });
-    </script>
+  // Gentle reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
